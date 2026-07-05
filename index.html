@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Raphchat</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#2F6BFF;
+  --deep:#0F2E66;
+  --bg:#ffffff;
+  --muted:#6B7280;
+  --soft:#F5F9FF;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--deep);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:transparent;
+  transition:.35s;
+  z-index:10;
+}
+
+.navbar.scrolled{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.06);
+}
+
+.logo{
+  font-weight:600;
+  letter-spacing:1.2px;
+  color:var(--blue);
+}
+
+.navbar a{
+  margin:0 14px;
+  font-size:14px;
+  text-decoration:none;
+  color:var(--deep);
+  opacity:.75;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 20px;
+  position:relative;
+  background:radial-gradient(circle at top,#EAF2FF,#fff 60%);
+}
+
+.glow{
+  position:absolute;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle, rgba(47,107,255,0.18), transparent 65%);
+  filter:blur(50px);
+  top:-140px;
+  left:50%;
+  transform:translateX(-50%);
+  animation:float 7s ease-in-out infinite;
+}
+
+.hero h1{
+  font-size:60px;
+  max-width:900px;
+  line-height:1.05;
+  letter-spacing:-1px;
+  opacity:0;
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero p{
+  margin-top:22px;
+  max-width:640px;
+  color:var(--muted);
+  font-size:16px;
+  opacity:0;
+  animation:fadeUp 1s .25s forwards;
+}
+
+.cta{
+  margin-top:30px;
+  padding:15px 34px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--blue),var(--deep));
+  color:white;
+  font-weight:500;
+  cursor:pointer;
+  transition:.3s;
+  opacity:0;
+  animation:fadeUp 1s .45s forwards;
+}
+
+.cta:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 45px rgba(47,107,255,0.28);
+}
+
+/* SECTIONS */
+section{
+  padding:120px 20px;
+  text-align:center;
+}
+
+.title{
+  font-size:36px;
+  font-weight:600;
+  letter-spacing:-0.5px;
+}
+
+.sub{
+  margin-top:12px;
+  color:var(--muted);
+  max-width:620px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* FEATURES */
+.grid{
+  margin-top:55px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+  max-width:1050px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 14px 40px rgba(0,0,0,0.06);
+  transition:.4s;
+  text-align:left;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.1);
+}
+
+.card h3{
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.card p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* PREMIUM */
+.premium{
+  background:linear-gradient(180deg,#F5F9FF,#ffffff);
+}
+
+/* TESTIMONIALS */
+.testimonial{
+  max-width:720px;
+  margin:22px auto;
+  padding:24px;
+  background:white;
+  border-radius:18px;
+  box-shadow:0 12px 35px rgba(0,0,0,0.05);
+  font-style:italic;
+}
+
+/* CTA */
+.final{
+  background:radial-gradient(circle at bottom,#EAF2FF,#fff);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(25px);}
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(45px);
+  transition:1s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar" id="nav">
+  <div class="logo">RAPHCHAT</div>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#premium">Raphchat+</a>
+    <a href="#cta">Join</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="glow"></div>
+
+  <h1>A peaceful space to connect, chat, and grow.</h1>
+  <p>Raphchat is a modern messaging community designed for meaningful conversations and real connection.</p>
+  <button class="cta">Join Waitlist</button>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="reveal">
+  <div class="title">Built for meaningful connection</div>
+  <div class="sub">Everything is designed to help you connect, communicate, and grow in a safe space.</div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>💬 Real-Time Chat</h3>
+      <p>Fast, seamless messaging designed for real conversations.</p>
+    </div>
+
+    <div class="card">
+      <h3>🤍 Community Spaces</h3>
+      <p>A peaceful environment centered on positive interaction.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔒 Privacy First</h3>
+      <p>Your conversations remain secure and fully protected.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌍 Groups</h3>
+      <p>Create or join communities that match your interests.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+<section id="premium" class="premium reveal">
+  <div class="title">Raphchat+</div>
+  <div class="sub">A deeper experience for those who want more.</div>
+
+  <div class="card" style="max-width:650px;margin:45px auto;text-align:left;">
+    ✨ Advanced community tools<br><br>
+    💬 Enhanced chat experience<br><br>
+    🔒 Extra privacy controls<br><br>
+    🌟 Early feature access
+  </div>
+
+  <button class="cta">Explore Raphchat+</button>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="reveal">
+  <div class="title">What people are saying</div>
+
+  <div class="testimonial">“It feels calm, intentional, and different from anything else.”</div>
+  <div class="testimonial">“I’m genuinely excited to see this launch.”</div>
+  <div class="testimonial">“This feels like something meaningful, not just another app.”</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final reveal" id="cta">
+  <div class="title">Be part of Raphchat from the beginning</div>
+  <div class="sub">Get early updates as we build something meaningful.</div>
+
+  <button class="cta">Join Waitlist</button>
+</section>
+
+<script>
+window.addEventListener("scroll",()=>{
+  document.getElementById("nav")
+  .classList.toggle("scrolled",window.scrollY>20);
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("show");
+  });
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal")
+.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
